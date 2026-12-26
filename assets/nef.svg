@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="ribbon" x2="1" y2="1"><stop stop-color="#94E8FF"/><stop offset="1" stop-color="#BD9AFF"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="#18162F"/>
+<path fill="#6B53EB" d="M11 53V18Q11 11 18 11H23V44L14 53Z"/>
+<path fill="#69DCFA" d="M41 20L50 11H53V46Q53 53 46 53H41Z"/>
+<path fill="url(#ribbon)" d="M11 19Q11 11 18 11H23L53 45Q53 53 46 53H41Z"/>
+</svg>
