@@ -1,8 +1,15 @@
-const $=s=>document.querySelector(s),theme=$('select'),system=matchMedia('(prefers-color-scheme: dark)')
-try{theme.value=localStorage.theme||'auto'}catch{theme.value='auto'}
-function paint(){document.documentElement.toggleAttribute('data-dark',theme.value==='dark'||theme.value==='auto'&&system.matches)
-$('label svg').innerHTML={light:'<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',dark:'<path d="M21 14A9 9 0 0 1 10 3a9 9 0 0 0 11 11Z"/>',auto:'<rect x="2" y="4" width="20" height="14" rx="3"/><path d="M12 18v3m-5 0h10"/>'}[theme.value]}
-theme.onchange=()=>{paint();try{localStorage.theme=theme.value}catch{}};system.onchange=paint;paint()
+const $=s=>document.querySelector(s), system=matchMedia('(prefers-color-scheme: dark)')
+const modes=Array.from(document.querySelectorAll('[data-theme]'))
+let current='auto'
+function paint(value){
+ current=modes.some(b=>b.dataset.theme===value)?value:'auto'
+ document.documentElement.toggleAttribute('data-dark',current==='dark'||current==='auto'&&system.matches)
+ modes.forEach(b=>b.setAttribute('aria-pressed',String(current===b.dataset.theme)))
+}
+modes.forEach(b=>b.onclick=()=>{paint(b.dataset.theme);try{localStorage.setItem('theme',current)}catch{}})
+system.onchange=()=>paint(current)
+window.addEventListener('storage',e=>{if(e.key==='theme')paint(e.newValue)})
+try{paint(localStorage.getItem('theme'))}catch{paint('auto')}
 const items={
 ZonesShort:['Часы','Сверяй время в разных городах перед созвоном.'],
 Weather:['Погода','Смотри прогноз на неделю или по часам.'],
